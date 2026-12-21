@@ -1,0 +1,5 @@
+voc_frequency_group,median_annual_scd_voc_management_cost_inr,median_household_income_burden_pct,population_scope,statistic_type,source,notes
+No VOC,8400,6.08,B-VOCAL overall cohort subgroup,Median,"Jain et al. (2025), B-VOCAL, Figure 3",Published subgroup summary; not patient-level data.
+1-2 VOCs,15720,10.98,B-VOCAL overall cohort subgroup,Median,"Jain et al. (2025), B-VOCAL, Figure 3",Published subgroup summary; not patient-level data.
+3-5 VOCs,24900,20.0,B-VOCAL overall cohort subgroup,Median,"Jain et al. (2025), B-VOCAL, Figure 3",Published subgroup summary; not patient-level data.
+>5 VOCs,46980,37.72,B-VOCAL overall cohort subgroup,Median,"Jain et al. (2025), B-VOCAL, Figure 3",Published subgroup summary; not patient-level data.

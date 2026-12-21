@@ -1,0 +1,5 @@
+voc_frequency_group,baseline_voc_reference,hu_effectiveness_proxy,voc_frequency_with_hu,vocs_averted,evidence_note
+No VOC,0,0.4444444444444444,0,0,No baseline events; no HU benefit modelled
+1-2 VOC,1.5,0.4444444444444444,0.8333333333333334,0.6666666666666666,Extrapolated; below MSH trial eligibility threshold
+3-5 VOC,4,0.4444444444444444,2.2222222222222223,1.7777777777777777,Extrapolated from MSH median-based effect proxy
+>5 VOC,6,0.4444444444444444,3.3333333333333335,2.6666666666666665,Extrapolated from MSH median-based effect proxy

@@ -1,0 +1,4 @@
+city,provider,test,price_inr,listed_mrp_inr,price_basis,source_url,date_accessed,notes
+Mumbai,Apollo Diagnostics,Complete Blood Count (CBC),395,527,Online listed discounted price,https://apollodiagnostics.in/for-patients/home-sample-collection/mumbai,2026-12-21,Apollo Mumbai home-sample-collection page; verify current price at time of use.
+Mumbai,Apollo Diagnostics,Liver Function Test (LFT),800,1067,Online listed discounted price,https://apollodiagnostics.in/test-details/mumbai/liver-function-test-lft,2026-12-21,11-test LFT panel; verify current price and panel contents at time of use.
+Mumbai,Apollo Diagnostics,Renal Profile / Kidney Function Test (RFT/KFT),900,1200,Online listed discounted price,https://apollodiagnostics.in/for-patients/home-sample-collection/mumbai,2026-12-21,Apollo Mumbai page labels this as Renal Profile/RFT/KFT; check included analytes before treating as equivalent to the study protocol's KFT.
