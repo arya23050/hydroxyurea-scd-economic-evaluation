@@ -560,3 +560,141 @@ readr::write_csv(
   final_affordability_summary,
   "outputs/tables/final_affordability_summary.csv"
 )
+india_population_results <- tibble(
+  voc_frequency_group = c(
+    "No VOC",
+    "1-2 VOCs",
+    "3-5 VOCs",
+    ">5 VOCs"
+  ),
+  median_annual_scd_voc_cost = c(
+    8400, 15720, 24900, 46980
+  ),
+  median_income_burden_pct = c(
+    6.08, 10.98, 20.00, 37.72
+  ),
+  population_scope = "Overall B-VOCAL cohort",
+  statistic = "Median"
+)
+
+print(india_population_results)
+india_hu_results <- india_population_results %>%
+  left_join(
+    clinical_effectiveness,
+    by = "voc_frequency_group"
+  ) %>%
+  mutate(
+    clinical_scenario = case_when(
+      voc_frequency_group == "No VOC" ~
+        "No baseline VOCs",
+      voc_frequency_group == "1-2 VOCs" ~
+        "Below MSH eligibility threshold",
+      TRUE ~
+        "MSH-effect extrapolation"
+    )
+  )
+
+print(india_hu_results)
+clinical_effectiveness <- clinical_effectiveness %>%
+  mutate(
+    voc_frequency_group = recode(
+      voc_frequency_group,
+      "1-2 VOC" = "1-2 VOCs",
+      "3-5 VOC" = "3-5 VOCs",
+      ">5 VOC" = ">5 VOCs"
+    )
+  )
+library(plotly)
+library(readr)
+
+# Short labels for a cleaner x-axis
+india_population_results$group_label <- c(
+  "No VOC",
+  "1–2 VOCs",
+  "3–5 VOCs",
+  ">5 VOCs"
+)
+
+# Create the plot
+india_population_plot <- plot_ly(
+  data = india_population_results,
+  x = ~group_label,
+  y = ~median_annual_scd_voc_cost,
+  type = "bar",
+  marker = list(color = "#00E5A0"),
+  text = ~paste0(
+    "Median annual expenditure: ₹",
+    format(median_annual_scd_voc_cost, big.mark = ","),
+    "<br>Income burden: ",
+    median_income_burden_pct,
+    "%"
+  ),
+  hoverinfo = "text"
+) %>%
+  plotly::layout(
+    title = list(
+      text = "Annual SCD and VOC Expenditure Across Indian VOC-Burden Groups",
+      x = 0.05
+    ),
+    xaxis = list(
+      title = "Baseline VOC frequency",
+      tickangle = 0,
+      automargin = TRUE
+    ),
+    yaxis = list(
+      title = "Median annual expenditure (INR)",
+      tickformat = ",",
+      rangemode = "tozero"
+    ),
+    margin = list(
+      b = 80,
+      l = 85,
+      r = 30,
+      t = 90
+    ),
+    paper_bgcolor = "#101A1B",
+    plot_bgcolor = "#101A1B",
+    font = list(color = "white"),
+    showlegend = FALSE
+  )
+
+# Display the plot
+india_population_plot
+
+# Save the interactive plot
+htmlwidgets::saveWidget(
+  india_population_plot,
+  "outputs/figures/india_population_voc_expenditure.html",
+  selfcontained = TRUE
+)
+
+# Save the underlying data
+readr::write_csv(
+  india_population_results,
+  "outputs/tables/india_population_results.csv"
+)
+
+folders <- c(
+  "data/raw",
+  "data/processed",
+  "R",
+  "outputs/figures",
+  "outputs/tables",
+  "report"
+)
+
+for (folder in folders) {
+  dir.create(
+    folder,
+    recursive = TRUE,
+    showWarnings = FALSE
+  )
+}
+file.rename(
+  "code_script1.R",
+  "R/code_script1.R"
+)
+list.files(pattern = "\\.docx$")
+getwd()
+list.files(all.files = TRUE)
+system("git status --short")

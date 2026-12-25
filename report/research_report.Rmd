@@ -1,0 +1,256 @@
+---
+title: Affordability and Economic Consequences of Hydroxyurea Prophylaxis in Adults
+  with Sickle Cell Disease in India
+author: "Arya Nishant Banait"
+date: "2026-12-21"
+output:
+  word_document: default
+  html_document: default
+  pdf_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = FALSE,
+  warning = FALSE,
+  message = FALSE
+)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(readr)
+library(knitr)
+library(plotly)
+india_population_results <- data.frame(
+  voc_frequency_group = c(
+    "No VOC",
+    "1-2 VOCs",
+    "3-5 VOCs",
+    ">5 VOCs"
+  ),
+  median_annual_scd_voc_cost = c(
+    8400, 15720, 24900, 46980
+  ),
+  median_income_burden_pct = c(
+    6.08, 10.98, 20.00, 37.72
+  )
+)
+```
+# Introduction
+Sickle cell disease (SCD) is a genetic blood disorder that affects haemoglobin and causes problems with the movement of red blood cells through blood vessels. People with SCD can experience chronic anaemia, pain episodes known as vaso-occlusive crises (VOCs), and other complications that may require frequent medical attention.
+
+In India, SCD is an important public health concern, especially in tribal and underserved communities. Apart from its effect on health, the disease can also create a financial burden for patients due to regular treatment, hospital visits, medicines and investigations.
+
+Hydroxyurea (HU) is a drug used in the long-term management of SCD. It helps increase foetal haemoglobin levels and can reduce the frequency of painful crises. However, patients taking HU need regular monitoring through blood investigations, which adds to the cost of treatment.
+
+The cost of long-term treatment may be a concern for patients, particularly when it is compared with their household income. This project looks at the cost of HU treatment and monitoring in India and examines how affordable it may be for adults with SCD. It also looks at how the financial burden of SCD changes with the frequency of VOC episodes.
+
+# Literature Review
+
+## Sickle Cell Disease in India
+
+SCD can lead to repeated hospital visits and treatment expenses, particularly in patients who experience frequent VOCs. These expenses include consultations, medicines, emergency care and hospitalisation.
+
+The B-VOCAL study by Jain et al. (2025) examined the health and economic burden of SCD in India. It reported considerable out-of-pocket expenditure among patients and found that the financial burden was higher in patients experiencing more frequent VOCs.
+
+This study provides useful Indian data for understanding the cost of managing SCD and the financial burden on patients and their families.
+
+## Hydroxyurea and Its Clinical Benefits
+
+Hydroxyurea is an important drug used in the management of SCD. It increases foetal haemoglobin levels, which helps reduce sickling and the occurrence of painful crises.
+
+The Multicenter Study of Hydroxyurea (MSH), published by Charache et al. in 1995, studied the effect of HU in adults with SCD. The study reported a median of 2.5 painful crises per year in the HU group compared with 4.5 in the placebo group.
+
+This showed that HU could reduce the frequency of painful crises in adults with recurrent VOCs.
+
+## Cost of Long-Term Treatment
+
+The cost of HU treatment is not limited to the price of the medicine. Patients also need regular blood investigations to monitor treatment and check for possible adverse effects.
+
+The main costs considered in this project are:
+
+- Cost of HU capsules.
+- Complete blood count (CBC).
+- Liver function test (LFT).
+- Kidney function test (KFT).
+
+The total annual cost of treatment depends on the daily dose, medicine price and frequency of monitoring.
+
+# Aim and Objectives
+## Aim
+
+To study the affordability and economic consequences of HU prophylaxis in adults with SCD in India.
+
+## Objectives
+
+1. To calculate the annual cost of HU treatment and routine monitoring.
+2. To examine the potential reduction in VOC frequency using published clinical data.
+3. To compare the annual treatment cost with household income.
+4. To study the variation in SCD-related expenditure across different VOC-frequency groups in India.
+5. To examine how changes in drug prices, dosage and monitoring frequency affect treatment costs.
+
+# Methodology
+
+## Study Design and Data Sources
+
+This project uses secondary data from published studies and publicly available medicine and laboratory prices.
+The B-VOCAL study was used to understand the economic burden of SCD in India. The MSH trial was used as the source for the clinical effect of HU.
+
+Medicine and investigation prices were used to estimate the annual cost of treatment under different scenarios.
+
+## Estimation of Annual HU Cost
+
+Three daily dose scenarios were considered: a lower dose of 10 mg/kg/day, a reference dose of 12.34 mg/kg/day based on the median dose reported in the B-VOCAL study, and a higher dose of 15 mg/kg/day. These scenarios were used to examine how differences in daily dosage affect the annual cost of HU treatment.
+
+A reference body weight of 50 kg was used.
+
+Two capsule-price scenarios were considered: ₹4.40 and ₹6.60 for a 500 mg capsule.
+
+The annual medicine cost was estimated using the daily dose and capsule price. These are theoretical dose-based estimates and do not account for practical capsule rounding.
+
+## Monitoring Cost
+
+The cost of routine monitoring was calculated using available private laboratory prices.
+
+Two CBC monitoring scenarios were considered:
+
+- Six CBC tests per year.
+- Twelve CBC tests per year.
+
+LFT and KFT costs were included in both scenarios.
+
+## Clinical Effect of HU
+
+The MSH trial reported a median of 4.5 painful crises per year in the placebo group and 2.5 in the HU group. Based on these values, the ratio of painful crises in the HU group to the placebo group was calculated as 2.5/4.5 = 0.556. This corresponds to an approximate 44.4% reduction in the median number of painful crises.
+
+## Affordability Analysis
+
+The affordability of HU treatment was assessed by comparing the total annual cost of medication and monitoring with the median annual household income of adults reported in the B-VOCAL study (₹150,000).
+
+The percentage of household income spent on treatment was calculated by dividing the annual treatment cost by the annual household income and multiplying the result by 100. This was used to estimate how much of a household's yearly income would be required to cover HU treatment and monitoring.
+
+## VOC-Related Expenditure in India
+
+The B-VOCAL study reported median annual SCD and VOC management expenditure across different VOC-frequency groups.
+
+These values were used to examine how expenditure and household income burden change with increasing VOC frequency.
+
+# Results
+
+## Annual Cost of HU Treatment
+
+The annual cost of HU was calculated using different daily doses and capsule prices. The cost of routine monitoring was then added to estimate the total annual treatment expenditure.
+
+Across the scenarios considered, the combined annual cost of HU and monitoring ranged from approximately ₹5,676 to ₹10,054.
+
+When compared with the adult median annual household income of ₹150,000, this represented approximately 3.8–6.7% of annual income.
+
+The estimated cost varied depending on the dose of HU, capsule price and frequency of CBC monitoring.
+```{r india-population-table, echo=FALSE}
+knitr::kable(
+  india_population_results %>%
+    select(
+      voc_frequency_group,
+      median_annual_scd_voc_cost,
+      median_income_burden_pct
+    ),
+  format = "html",
+  col.names = c(
+    "VOC Frequency",
+    "Median Annual Expenditure (INR)",
+    "Household Income Burden (%)"
+  ),
+  caption = "SCD and VOC-related expenditure across VOC-frequency groups",
+  digits = 2
+)
+```
+Median annual expenditure increased from ₹8,400 among participants reporting no VOCs to ₹46,980 among those reporting more than five VOCs.
+
+The corresponding proportion of annual household income increased from 6.08% to 37.72%. This demonstrates a substantial increase in financial burden among participants experiencing more frequent VOC episodes.
+
+These figures represent median estimates for the overall B-VOCAL cohort and are not specific to adults. They are therefore used to describe the Indian economic burden across VOC-frequency groups rather than as adult-specific cost estimates.
+
+The findings provide an Indian economic context for the scenario-based evaluation of HU prophylaxis. However, the observed expenditure differences cannot be interpreted as savings attributable to HU, since the B-VOCAL study was observational and did not establish a causal treatment effect.
+## Visualisation of VOC-Related Expenditure
+
+```{r india-population-plot, fig.width=8, fig.height=5}
+india_population_results %>%
+  ggplot(
+    aes(
+      x = factor(
+        voc_frequency_group,
+        levels = c("No VOC", "1-2 VOCs", "3-5 VOCs", ">5 VOCs")
+      ),
+      y = median_annual_scd_voc_cost
+    )
+  ) +
+  geom_col(fill = "#00A878", width = 0.65) +
+  geom_text(
+    aes(
+      label = paste0(
+        "₹",
+        format(median_annual_scd_voc_cost, big.mark = ",")
+      )
+    ),
+    vjust = -0.5,
+    size = 3.5
+  ) +
+  labs(
+    title = "Annual SCD and VOC Expenditure Across VOC-Frequency Groups",
+    x = "Baseline VOC frequency",
+    y = "Median annual expenditure (INR)"
+  ) +
+  scale_y_continuous(
+    labels = scales::comma,
+    expand = expansion(mult = c(0, 0.15))
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 0, hjust = 0.5)
+  )
+```
+The MSH trial found that adults receiving HU experienced a median of 2.5 painful crises per year, compared with 4.5 in the placebo group. This reduction was used as a reference to estimate the possible effect of HU across different baseline VOC-frequency scenarios.
+
+For the analysis, four groups were considered: no VOCs, 1–2 VOCs, 3–5 VOCs and more than 5 VOCs. Representative baseline frequencies of 0, 1.5, 4 and 6 VOCs per year, respectively, were assigned to these groups.
+
+These values were selected as inputs for the model and do not represent the actual mean VOC frequency of patients in each group. The treatment-effect estimate also needs to be interpreted carefully because the MSH trial included adults who had experienced at least three painful crises in the previous year. Therefore, applying its results to the 1–2 VOC group involves an assumption beyond the population studied in the trial.
+
+# Discussion
+
+The results show that the cost of HU treatment and monitoring can vary depending on the dose, medicine price and frequency of laboratory investigations.
+
+The estimated annual treatment expenditure ranged from approximately ₹5,676 to ₹10,054. Compared with the adult median household income used in this study, the treatment cost represented around 3.8–6.7% of annual income.
+
+The B-VOCAL results also show that SCD-related expenditure increases with VOC frequency. Patients experiencing more frequent VOCs had a higher median annual expenditure and a greater proportion of household income spent on disease management.
+
+This is important when looking at the potential role of long-term treatment such as HU. Reducing the frequency of VOCs may help reduce the burden associated with repeated complications. However, the expenditure differences reported by B-VOCAL cannot be directly considered savings from HU treatment.
+
+The clinical estimates in this project are based on median values from the MSH trial and are used only as an exploratory reference. Further patient-level data would be required to estimate the actual economic benefit of HU in different VOC-frequency groups.
+
+# Limitations
+
+- The analysis uses secondary data and published cost estimates.
+- The B-VOCAL study was conducted at selected centres and may not represent the entire Indian SCD population.
+- The VOC-frequency expenditure estimates are from the overall B-VOCAL population and are not adult-specific.
+- The MSH trial was conducted outside India, so its results may not directly reflect treatment outcomes in Indian patients.
+- The application of the MSH estimate to patients with fewer than three VOCs is an extrapolation.
+- Medicine and laboratory prices may vary between regions and healthcare providers.
+- The analysis does not include all indirect costs, such as travel expenses and loss of income.
+- This is a scenario-based affordability analysis and not a complete cost-effectiveness analysis.
+
+# Conclusion
+
+This project examined the annual cost and affordability of HU prophylaxis in adults with SCD in India.
+
+The estimated annual cost of HU and routine monitoring ranged from approximately ₹5,676 to ₹10,054 across the scenarios considered. This represented around 3.8–6.7% of the adult median annual household income used in the analysis.
+
+The B-VOCAL study also showed that SCD-related expenditure increases with VOC frequency, highlighting the financial burden associated with recurrent complications.
+
+Overall, the findings show why both treatment costs and the existing economic burden of SCD should be considered when evaluating long-term HU treatment in India. Further research using patient-level clinical and cost data would help provide a more accurate estimate of its economic benefits.
+
+# References
+
+1. Jain et al. (2025). Socioeconomic health and impact of sickle cell disease and vaso-occlusive crises in India: results from B-VOCAL study. *BMJ Global Health*, 10(5), e017887. https://doi.org/10.1136/bmjgh-2024-017887
+
+2. Charache S, Terrin ML, Moore RD, et al. (1995). Effect of hydroxyurea on the frequency of painful crises in sickle cell anemia. *New England Journal of Medicine*, 332, 1317–1322. https://doi.org/10.1056/NEJM199505183322001
